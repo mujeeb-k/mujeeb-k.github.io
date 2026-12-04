@@ -137,6 +137,9 @@ a.grp-h[aria-current="page"]{color:var(--mocha)}
 }
 .nlink:hover::before{color:var(--ink-3)}
 .nlink[aria-current="page"],.nlink[aria-current="page"]::before{color:var(--mocha)}
+.grp ul.sub{margin:7px 0 0 14px}
+.sublink{font-size:14px;color:var(--ink-3)}
+.sublink::before{content:"\2013";left:-3px}
 
 .elsewhere{padding-top:22px}
 .elsewhere-h{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
@@ -531,7 +534,8 @@ html[data-theme="dark"] .plate img{outline-color:oklch(1 0 0 / 0.1)}
 
 <article class="entry" id="p-ap-rl-environment" hidden
   data-group="Projects" data-title="AP-RL Environment"
-  data-eyebrow="Projects" data-badge="New">
+  data-eyebrow="Projects"
+  data-sub-title="Walkthrough" data-sub-href="https://mujeeb-k.github.io/right-actions-walkthrough/" data-sub-badge="New">
   <p class="page-title">AP-RL Environment</p>
   <div class="hr"></div>
   <div class="doc paper">
@@ -784,7 +788,13 @@ html[data-theme="dark"] .plate img{outline-color:oklch(1 0 0 / 0.1)}
     items.forEach(function(a){
       var b = a.getAttribute("data-badge");
       h += '<li><a class="nlink" href="#'+slug(a)+'">'+esc(a.getAttribute("data-nav") || a.getAttribute("data-title"))+
-        (b ? '<span class="badge">'+esc(b)+'</span>' : '')+'</a></li>';
+        (b ? '<span class="badge">'+esc(b)+'</span>' : '')+'</a>';
+      var st = a.getAttribute("data-sub-title"), sh = a.getAttribute("data-sub-href"), sb = a.getAttribute("data-sub-badge");
+      if(st && sh){
+        h += '<ul class="sub"><li><a class="nlink sublink" href="'+esc(sh)+'">'+esc(st)+
+          (sb ? '<span class="badge">'+esc(sb)+'</span>' : '')+'</a></li></ul>';
+      }
+      h += '</li>';
     });
     d.innerHTML = h + "</ul>";
     nav.appendChild(d);
