@@ -138,6 +138,7 @@ a.grp-h[aria-current="page"]{color:var(--mocha)}
 .nlink:hover::before{color:var(--ink-3)}
 .nlink[aria-current="page"],.nlink[aria-current="page"]::before{color:var(--mocha)}
 .grp ul.sub{margin:7px 0 0 14px}
+.grp li:not(:has(> .nlink[aria-current="page"])) > ul.sub{display:none}
 .sublink{font-size:14px;color:var(--ink-3)}
 .sublink::before{content:"\2013";left:-3px}
 
@@ -533,12 +534,10 @@ html[data-theme="dark"] .plate img{outline-color:oklch(1 0 0 / 0.1)}
 </article>
 
 <article class="entry" id="p-ap-rl-environment" hidden
-  data-group="Projects" data-title="AP-RL Environment"
+  data-group="Projects" data-title="Stateful AP Env"
   data-eyebrow="Projects"
   data-sub-title="Walkthrough" data-sub-href="https://mujeeb-k.github.io/right-actions-walkthrough/" data-sub-badge="New">
-  <p class="page-title">AP-RL Environment</p>
-  <div class="hr"></div>
-  <div class="doc paper">
+    <div class="doc paper">
     <p class="paper-title">Right Actions, Incomplete Evidence: Post-Training a Small Language Model in a Stateful Accounts Payable Environment</p>
     <div class="paper-abstract"><p class="paper-label">Abstract</p>
 <p>An agent working in back-office finance must take the correct business action and provide evidence for it. We built a stateful accounts-payable environment that evaluates both. Agents investigate blocked invoices through tool calls, wait for delayed warehouse responses, decide whether to release an invoice, keep it blocked or leave it pending, and submit reports citing the evidence used. A rule-based grader supplies both training rewards and evaluation outcomes. On 200 held-out cases, Qwen3-4B-Instruct-2507 achieved 0/200 full successes before fine-tuning, 185/200 after supervised fine-tuning (SFT), and 200/200 after GRPO initialized from SFT. In the pre-registered comparison, the paired gain over SFT was 7.5 percentage points (95% CI, 4.0 to 11.5). Both trained models selected the correct final action in all 200 cases. The difference was primarily in the evidence reports, particularly citations to canceled invoices in stale-block cases. Two additional GRPO runs outperformed SFT but did not meet the pre-specified replication criteria. In post-hoc evaluations, an additional SFT run achieved 198/200 and a one-sentence prompt reminder achieved 196/200, compared with 187/200 for SFT re-evaluated alongside them. The training recipes were not matched for tuning effort or compute. On held-out cases involving receipt reversals, final-action accuracy remained at least 99/100, while full success ranged from 38/100 to 44/100. Post-hoc analysis identified cases where the grader accepted incorrect accounting figures. In this environment, improvements in evidence reporting occurred even when business-action accuracy was already at its ceiling.</p>
