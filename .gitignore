@@ -1,0 +1,14 @@
+# Local development files; never publish
+.claude/
+.cursor/
+.vscode/
+.idea/
+.DS_Store
+.env
+.env.*
+*.local
+*.log
+node_modules/
+__pycache__/
+checkpoint*/
+REPORT.md
